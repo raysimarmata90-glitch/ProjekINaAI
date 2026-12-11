@@ -1,0 +1,112 @@
+{
+  "generated_at": "2026-12-11T05:17:49.911Z",
+  "sources": [
+    {
+      "id": "uu-12-2012",
+      "nama_peraturan": "Undang-Undang Nomor 12 Tahun 2012 tentang Pendidikan Tinggi",
+      "nomor": "12",
+      "tahun": 2012,
+      "jenis": "UU",
+      "status_berlaku": "berlaku",
+      "url_halaman": "https://peraturan.go.id/id/uu-no-12-tahun-2012",
+      "url_sumber": "https://peraturan.go.id/files/uu12-2012bt.pdf",
+      "tanggal_diambil": "2026-12-11T05:17:49.911Z",
+      "lisensi": "Domain Publik — Pasal 43 huruf a UU No. 28 Tahun 2014 tentang Hak Cipta (peraturan perundang-undangan); diakses dari portal resmi pemerintah (peraturan.go.id, robots.txt mengizinkan).",
+      "robots_txt_checked": "https://peraturan.go.id/robots.txt (Allow: *)",
+      "hash_file": "ecd63f297885c4f05e363c4924675c67c66f5792393350e4d55b0ab34051af3c",
+      "files": [
+        {
+          "role": "batang_tubuh",
+          "url": "https://peraturan.go.id/files/uu12-2012bt.pdf",
+          "local_path": "data/raw/uu12-2012bt.pdf",
+          "sha256": "0b7fb4792c935e6bae8dc595f15ef9878ebeb56ce530fd19eca15ca1421aad1c",
+          "bytes": 182522
+        },
+        {
+          "role": "penjelasan",
+          "url": "https://peraturan.go.id/files/uu12-2012pjl.pdf",
+          "local_path": "data/raw/uu12-2012pjl.pdf",
+          "sha256": "1efe4b41c480a8ba0077a07d33429dbd6b0ee9ccd2ba4744b1ee5e9d63ba12b2",
+          "bytes": 83190
+        }
+      ]
+    },
+    {
+      "id": "pp-4-2014",
+      "nama_peraturan": "Peraturan Pemerintah Nomor 4 Tahun 2014 tentang Penyelenggaraan Pendidikan Tinggi dan Pengelolaan Perguruan Tinggi",
+      "nomor": "4",
+      "tahun": 2014,
+      "jenis": "PP",
+      "status_berlaku": "berlaku",
+      "url_halaman": "https://peraturan.go.id/id/pp-no-4-tahun-2014",
+      "url_sumber": "https://peraturan.go.id/files/pp4-2014bt.pdf",
+      "tanggal_diambil": "2026-12-11T05:17:49.911Z",
+      "lisensi": "Domain Publik — Pasal 43 huruf a UU No. 28 Tahun 2014 tentang Hak Cipta (peraturan perundang-undangan); diakses dari portal resmi pemerintah (peraturan.go.id, robots.txt mengizinkan).",
+      "robots_txt_checked": "https://peraturan.go.id/robots.txt (Allow: *)",
+      "hash_file": "51015e4219c0ebcd62eafe97d985865d56f5f57e75455d57445d6131386ade9c",
+      "files": [
+        {
+          "role": "batang_tubuh",
+          "url": "https://peraturan.go.id/files/pp4-2014bt.pdf",
+          "local_path": "data/raw/pp4-2014bt.pdf",
+          "sha256": "01bde9c7d4689fb1ec0abbcbfa8e1d3e858d94bc33d6c62a73d79821b7b11e15",
+          "bytes": 230546
+        },
+        {
+          "role": "penjelasan",
+          "url": "https://peraturan.go.id/files/pp4-2014pjl.pdf",
+          "local_path": "data/raw/pp4-2014pjl.pdf",
+          "sha256": "8ea93bba2177dac04c49916b7dadb7b0a24497023269ac1a83a8e9245a0b5422",
+          "bytes": 132592
+        }
+      ]
+    },
+    {
+      "id": "permendikbudristek-53-2023",
+      "nama_peraturan": "Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 53 Tahun 2023 tentang Penjaminan Mutu Pendidikan Tinggi",
+      "nomor": "53",
+      "tahun": 2023,
+      "jenis": "Permendikbudristek",
+      "status_berlaku": "dicabut",
+      "keterangan_status": "Dicabut oleh Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi Nomor 39 Tahun 2025",
+      "url_halaman": "https://peraturan.go.id/id/permendikbudristek-no-53-tahun-2023",
+      "url_sumber": "https://peraturan.go.id/files/permendikbudristek-no-53-tahun-2023.pdf",
+      "tanggal_diambil": "2026-12-11T05:17:49.911Z",
+      "lisensi": "Domain Publik — Pasal 43 huruf a UU No. 28 Tahun 2014 tentang Hak Cipta (peraturan perundang-undangan); diakses dari portal resmi pemerintah (peraturan.go.id, robots.txt mengizinkan).",
+      "robots_txt_checked": "https://peraturan.go.id/robots.txt (Allow: *)",
+      "hash_file": "26b4228f03d3c2a5e21eb9dc970438660769444e5fefa750a6f3c3643cd8a934",
+      "files": [
+        {
+          "role": "gabungan",
+          "url": "https://peraturan.go.id/files/permendikbudristek-no-53-tahun-2023.pdf",
+          "local_path": "data/raw/permendikbudristek-no-53-tahun-2023.pdf",
+          "sha256": "0c44ddfebe7d76a702dac4ec05fd854aa6ef67899427bbf55b12f1e7af9d9c80",
+          "bytes": 384712
+        }
+      ]
+    },
+    {
+      "id": "permendiktisaintek-39-2025",
+      "nama_peraturan": "Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi Nomor 39 Tahun 2025 tentang Penjaminan Mutu Pendidikan Tinggi",
+      "nomor": "39",
+      "tahun": 2025,
+      "jenis": "Permendiktisaintek",
+      "status_berlaku": "berlaku",
+      "url_halaman": "https://peraturan.go.id/id/permendiktisaintek-no-39-tahun-2025",
+      "url_sumber": "https://peraturan.go.id/files/permendiktisaintek-no-39-tahun-2025.pdf",
+      "tanggal_diambil": "2026-12-11T05:17:49.911Z",
+      "lisensi": "Domain Publik — Pasal 43 huruf a UU No. 28 Tahun 2014 tentang Hak Cipta (peraturan perundang-undangan); diakses dari portal resmi pemerintah (peraturan.go.id, robots.txt mengizinkan).",
+      "robots_txt_checked": "https://peraturan.go.id/robots.txt (Allow: *)",
+      "hash_file": "cee18f68aa04fdecf4dd346eec66618442694ac1fff9699b7fb5782fdf03ba2d",
+      "files": [
+        {
+          "role": "gabungan",
+          "url": "https://peraturan.go.id/files/permendiktisaintek-no-39-tahun-2025.pdf",
+          "local_path": "data/raw/permendiktisaintek-no-39-tahun-2025.pdf",
+          "sha256": "aa51e3e1870e8a5d521336f6af28df3af42ab3b09b3fdfc195e9f810b9df51af",
+          "bytes": 927159
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+flowchart TD
+    Q(["Pertanyaan Pengguna + session_id"]) --> GI["TITIK GUARDRAIL 1: guardrail_in\n(Blokir Prompt Injection, Out-of-Domain,\nKosong, >2000 Karakter)"]
+    GI -->|"Blocked"| END1(["Tolak & Catat guardrail_flags"])
+    GI -->|"Allowed"| RW["rewrite_query\n(Resolusi Multi-Turn dari Memori Sesi)"]
+    RW -->|"Ambigu Jenjang"| CL["clarify\n(Tanya Balik Jenjang D1/D2/D3/S1/S2/S3)"]
+    CL --> END2(["Kembalikan Klarifikasi"])
+    RW -->|"Jelas"| RT["router\n(Pasal Eksplisit / Hybrid / Multi-Hop)"]
+    RT --> RET["retrieve\n(Hybrid RRF + Exact Pasal + 1-Hop Rujukan)"]
+    RET --> GR["TITIK GUARDRAIL 2: grade_documents\n(Cek Relevansi & Pasal Eksplisit)"]
+    GR -->|"Tidak Relevan & retry < 2"| RWR["rewrite_retry\n(Ekspansi Sinonim Hukum)"]
+    RWR --> RET
+    GR -->|"Gagal >= 2x"| ABS["abstain: tidak ditemukan di dokumen"]
+    GR -->|"Relevan > 0"| GEN["generate\n(System Prompt Ketat, temp=0.1)"]
+    GEN --> VER["TITIK GUARDRAIL 3: verify_answer\n(Cek Pasal Sitasi, Angka, Anti-Leak System Prompt)"]
+    VER -->|"Leak Terdeteksi"| END3(["Blokir Output & Catat Leak"])
+    VER -->|"Sitasi Fiktif & regen <= 1"| GEN
+    VER -->|"Gagal > 1"| ABS
+    VER -->|"Valid"| LOG["Simpan ke query_logs & conversation_messages"]
+    LOG --> END4(["Jawaban + Teks Pasal Persis DB"])
+    ABS --> LOG

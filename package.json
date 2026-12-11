@@ -1,0 +1,44 @@
+{
+  "name": "inaai-regulasi-dikti-rag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chatbot Regulasi Pendidikan Tinggi Indonesia (RAG) dengan sitasi dasar hukum ketat",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "db:setup": "tsx src/db/setup.ts",
+    "db:verify": "tsx src/db/verify.ts",
+    "db:monitor": "tsx src/db/monitor.ts",
+    "data:fetch": "tsx src/data/fetch.ts",
+    "data:clean": "tsx src/data/pipeline.ts",
+    "data:index": "tsx src/data/index.ts",
+    "dev": "tsx src/server/index.ts",
+    "demo": "tsx src/rag/demo.ts",
+    "eval": "tsx eval/run_eval.ts",
+    "eval:agreement": "tsx eval/agreement.ts",
+    "test": "tsx src/run-tests.ts",
+    "docs:pdf": "tsx docs/generate-pdf.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.3.3",
+    "@langchain/core": "^1.5.4",
+    "@langchain/langgraph": "^1.7.8",
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "pdfjs-dist": "^4.10.38",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.17.10",
+    "@types/pg": "^8.11.10",
+    "mermaid": "^10.9.1",
+    "puppeteer-core": "^22.15.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

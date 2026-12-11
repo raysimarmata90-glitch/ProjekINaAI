@@ -1,0 +1,10 @@
+flowchart LR
+    U["Pengguna (Web UI)"] -->|"HTTP POST /api/chat"| S["Express Server (src/server/index.ts)"]
+    S -->|"Memori Sesi & Audit"| PG[("PostgreSQL + pgvector\n(documents, chunks, query_logs,\nconversation_sessions)")]
+    S -->|"PIPELINE_MODE"| LG["LangGraph.js Agentic Flow\n(src/rag/graph.ts)"]
+    LG --> GI["Guardrails In/Out\n(src/guardrails/index.ts)"]
+    LG --> RET["Hybrid Retriever + Reranker\n(src/rag/retriever.ts, reranker.ts)"]
+    RET -->|"Cosine HNSW + tsvector GIN"| PG
+    RET -->|"Query Embedding"| EMB["multilingual-e5-small\n(@huggingface/transformers)"]
+    LG --> LLM["Provider-Agnostic LLM Adapter\n(Gemini / OpenAI / Anthropic / Ollama)"]
+    S -->|"Sitasi Persis text_raw + Jawaban"| U

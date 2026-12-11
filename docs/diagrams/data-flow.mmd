@@ -1,0 +1,9 @@
+flowchart LR
+    A["peraturan.go.id\n(4 Regulasi / 6 PDF)"] -->|"npm run data:fetch"| B["data/raw/*.pdf\n+ data/sources.json"]
+    B -->|"extract.ts (pdfjs-dist)"| C["Teks per Halaman\n+ Deteksi Scan"]
+    C -->|"clean.ts"| D["Cleaning Noise\n(Header/Footer/Hyphen/Split)\n+ cleaning-report.json"]
+    D -->|"parse.ts (FSM)"| E["Hierarki Hukum\nBAB/Bagian/Pasal/Ayat\n+ Pisah Penjelasan"]
+    E -->|"chunk.ts (maks 420 tok)"| F["515 Chunk + Metadata\n+ rujukan_pasal"]
+    F -->|"dedup.ts & validate.ts"| G["MinHash Dedup (78 pasang)\n+ Quality Gate (100% pass)"]
+    G -->|"npm run data:index (batch=16)"| H["Embedding passage:\n+ tsvector indonesian"]
+    H --> I[("PostgreSQL pgvector\n(HNSW + GIN)")]

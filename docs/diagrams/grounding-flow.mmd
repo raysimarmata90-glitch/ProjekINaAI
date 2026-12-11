@@ -1,0 +1,49 @@
+%% Diagram: Grounding Flow - Memastikan Chatbot Menjawab dari Dokumen
+%% Menunjukkan 5-layer mechanism yang mencegah hallucination
+
+graph TD
+    Start([User Query]) --> Layer1{Layer 1:<br/>Guardrails}
+    
+    Layer1 -->|Out of Scope| Reject1[🚫 Tolak Pertanyaan<br/>'Di luar cakupan regulasi']
+    Layer1 -->|In Scope| Layer2[Layer 2:<br/>Vector Search + Retrieval]
+    
+    Layer2 --> Rerank[Reranking<br/>Top-K Chunks]
+    Rerank --> Grade{Layer 3:<br/>Relevance Grading}
+    
+    Grade -->|No Relevant<br/>Chunks| Abstain1[🚫 Abstention<br/>'tidak ditemukan di dokumen']
+    Grade -->|Has Relevant<br/>Chunks| Layer4[Layer 4:<br/>Build Context Prompt]
+    
+    Layer4 --> Prompt[System Prompt:<br/>'JAWAB HANYA DARI KONTEKS'<br/>+ User Prompt:<br/>KONTEKS REGULASI]
+    
+    Prompt --> LLM[🤖 LLM Generation<br/>dengan Chunks di Konteks]
+    
+    LLM --> Layer5{Layer 5:<br/>Citation Verification}
+    
+    Layer5 -->|Invalid Citations<br/>Retry < 1| Feedback[Feedback Loop:<br/>'Pasal X tidak ada di konteks.<br/>Perbaiki jawaban.']
+    Feedback --> LLM
+    
+    Layer5 -->|Invalid Citations<br/>Retry >= 1| Abstain2[🚫 Force Abstention<br/>'tidak ditemukan di dokumen']
+    
+    Layer5 -->|Valid Citations| FinalCheck{Apakah Jawaban<br/>Mengandung Info<br/>dari Chunks?}
+    
+    FinalCheck -->|No| Abstain3[🚫 Abstention<br/>'tidak ditemukan di dokumen']
+    FinalCheck -->|Yes| Success[✅ Return Answer<br/>+ Citations]
+    
+    %% Styling
+    classDef rejectNode fill:#ff6b6b,stroke:#c92a2a,color:#fff
+    classDef abstainNode fill:#ffa94d,stroke:#e67700,color:#000
+    classDef successNode fill:#51cf66,stroke:#2b8a3e,color:#000
+    classDef processNode fill:#74c0fc,stroke:#1971c2,color:#000
+    classDef guardNode fill:#ff8787,stroke:#e03131,color:#fff
+    
+    class Reject1,Abstain1,Abstain2,Abstain3 abstainNode
+    class Success successNode
+    class Layer1,Grade,Layer5,FinalCheck guardNode
+    class Layer2,Layer4,Rerank,Prompt,LLM,Feedback processNode
+
+    %% Annotations
+    subgraph Legend
+        L1[🚫 Abstention/Rejection]:::abstainNode
+        L2[✅ Success Path]:::successNode
+        L3[🛡️ Grounding Layer]:::guardNode
+    end

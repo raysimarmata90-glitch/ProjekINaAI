@@ -1,0 +1,25 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+
+# Environment & secrets (NEVER commit .env)
+.env
+.env.*
+!.env.example
+
+# Local downloaded/processed data & eval outputs (keep folder structure)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+eval/results/*
+!eval/results/.gitkeep
+
+# Local HuggingFace model cache
+.cache/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
