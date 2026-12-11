@@ -4,7 +4,12 @@ Chatbot tanya jawab berbasis Retrieval-Augmented Generation (RAG) untuk regulasi
 
 ## 📚 Dokumentasi
 
-Untuk dokumentasi teknis lengkap, lihat **[docs/dokumentasi-teknis.md](docs/dokumentasi-teknis.md)** atau **[docs/dokumentasi-teknis.pdf](docs/dokumentasi-teknis.pdf)**.
+Untuk dokumentasi lengkap, lihat:
+- 📖 **[Dokumentasi Teknis](docs/dokumentasi-teknis.md)** - Dokumentasi lengkap sistem (Markdown)
+- 📄 **[Dokumentasi Teknis PDF](docs/dokumentasi-teknis.pdf)** - Versi PDF untuk submission
+- 📊 **[Hasil Evaluasi](docs/HASIL-EVALUASI.md)** - Analisis mendalam hasil evaluasi
+- 📑 **[Index Dokumentasi](docs/INDEX.md)** - Index semua dokumen & navigasi
+- 📋 **[Cara Generate PDF](docs/README-GENERATE-PDF.md)** - Instruksi generate dokumentasi PDF
 
 ## ✨ Fitur Utama
 
